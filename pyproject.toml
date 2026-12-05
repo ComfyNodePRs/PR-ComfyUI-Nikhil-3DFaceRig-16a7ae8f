@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-nikhil-3dfacerig"
+description = "3D Face Rig: swap a head in a video for a rigged 3D head — tracking, graph editor, expressions and guide videos for MiniMax H3 / Wan VACE."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = ["mediapipe>=0.10.14", "opencv-python-headless", "scipy", "numpy", "Pillow", "av"]
+
+[project.urls]
+Repository = "https://github.com/nikhil4179643/ComfyUI-Nikhil-3DFaceRig"
+Documentation = "https://github.com/nikhil4179643/ComfyUI-Nikhil-3DFaceRig/blob/main/docs/GUIDE.md"
+"Bug Tracker" = "https://github.com/nikhil4179643/ComfyUI-Nikhil-3DFaceRig/issues"
+
+[tool.comfy]
+PublisherId = ""   # your Comfy Registry publisher id (see docs/PUBLISHING.md)
+DisplayName = "3D Face Rig"
+Icon = ""

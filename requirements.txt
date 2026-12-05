@@ -1,0 +1,7 @@
+# 3D Face Rig — extra packages (ComfyUI already brings torch, numpy, pillow, av)
+mediapipe>=0.10.14        # finds the face points and expressions (Apache-2.0)
+opencv-python-headless    # follows the skin through frames where no face is found (Apache-2.0)
+scipy                     # fitting and rigging (BSD-3)
+numpy
+Pillow
+av

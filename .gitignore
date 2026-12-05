@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# caches and renders the node writes at run time live in ComfyUI's own folders, never here
+*.log
