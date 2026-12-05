@@ -107,6 +107,14 @@ A green tick means a tab is done. The yellow bar under the tabs always tells you
 4. Press **Queue / Run** in ComfyUI once. The node reads the video and finds the face in every frame
    (the first time takes a little while; it's remembered afterwards). The timeline at the bottom fills with colours.
 
+**Map face (only if your head isn't Woman or Man).** The node must know where the eyes, nose, mouth and chin are on the
+3D head. Woman and Man already know (the button shows **Map face ✓**). For any other model, press **Map face**, then
+**Find it for me** — or click the 10 points on the model in the order shown (1–4 eye corners, 5 nose tip, 6–7 mouth
+corners, 8 chin, 9–10 ears, optional). Drag to turn the model; **Front view** turns it back. Press **Done**.
+It's done once per model and saved with it.
+
+![Map face on the 3D head](docs/images/02a_map_face.png)
+
 ### Step 2 — Line up: put the head on the face
 
 ![Line up tab](docs/images/02_line_up.png)
@@ -117,6 +125,14 @@ A green tick means a tab is done. The yellow bar under the tabs always tells you
    If something is a little off, drag the coloured arrows (move), or use the rotate / scale tools on the left.
 
 > Tip: the **Face** slider at the top fades the 3D head in and out over the video, so you can compare.
+
+**Auto line-up missed the face?** (very dark frame, side view, odd lighting.) Press **Mark face** and click the same
+10 points on the person's face in the video — **Skip** the ones you can't see. **Find it for me** and **Use pose dots**
+place them for you; drag any point to correct it. Press **Done**, then **✦ Auto line-up** again. You can mark more
+than one frame: change frame and mark it too. This also helps tracking on hard stretches.
+
+![Mark face on a video frame](docs/images/03a_mark_face.png)
+
 
 ### Step 3 — Track: follow the head through the whole video
 
