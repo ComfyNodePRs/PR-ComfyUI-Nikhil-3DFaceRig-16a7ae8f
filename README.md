@@ -80,6 +80,11 @@ isn't installed in the Python that ComfyUI uses — run the command above again 
 
 ## 3. Add the node
 
+**Quickest start:** drag [`example_workflows/3D_FaceRig_head_swap.json`](example_workflows/3D_FaceRig_head_swap.json) into ComfyUI
+(or find it under **Workflow → Browse templates** after installing). It has the video loader, the optional helpers,
+the 3D Face Rig node and a video saver already wired, with a note on every step. Or add the node by hand:
+
+
 1. In ComfyUI, **double-click** an empty part of the canvas.
 2. Type **3D Face Rig** and choose **3D Face Rig**.
 3. On the node, press **Open editor** (or double-click the node's picture). The editor fills the screen.

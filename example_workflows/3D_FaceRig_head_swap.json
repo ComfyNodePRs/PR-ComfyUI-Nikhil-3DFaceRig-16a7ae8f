@@ -1,0 +1,700 @@
+{
+  "id": "3d-face-rig-head-swap",
+  "revision": 0,
+  "last_node_id": 10,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        300,
+        740
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "widgets_values": {
+        "video": "BallerinaBunnyDance.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "BallerinaBunnyDance.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 0,
+            "skip_first_frames": 0,
+            "select_every_nth": 1
+          }
+        }
+      },
+      "title": "① Load video"
+    },
+    {
+      "id": 2,
+      "type": "DWPreprocessor",
+      "pos": [
+        380,
+        0
+      ],
+      "size": [
+        360,
+        222
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "POSE_KEYPOINT",
+          "type": "POSE_KEYPOINT",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_controlnet_aux",
+        "ver": "59b1fc411ede8623b2997855b8018f0b3b6cf49f",
+        "Node name for S&R": "DWPreprocessor"
+      },
+      "widgets_values": [
+        "enable",
+        "enable",
+        "enable",
+        512,
+        "yolox_l.onnx",
+        "dw-ll_ucoco_384_bs5.torchscript.pt",
+        "disable"
+      ],
+      "title": "② DWPose (body + face points)"
+    },
+    {
+      "id": 3,
+      "type": "FaceRig3D",
+      "pos": [
+        820,
+        0
+      ],
+      "size": [
+        460,
+        858
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "pose_keypoints",
+          "shape": 7,
+          "type": "POSE_KEYPOINT",
+          "link": 2
+        },
+        {
+          "name": "pose_data",
+          "shape": 7,
+          "type": "POSEDATA",
+          "link": null
+        },
+        {
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "color_off": "#8b8e97",
+          "color_on": "#8b8e97",
+          "name": "model_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "color_off": "#8b8e97",
+          "color_on": "#8b8e97",
+          "name": "rig_state",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "color_off": "#6ea8ff",
+          "color_on": "#6ea8ff",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#8b8e97",
+          "color_on": "#8b8e97",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "color_off": "#6ea8ff",
+          "color_on": "#6ea8ff",
+          "name": "video",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#6ea8ff",
+          "color_on": "#6ea8ff",
+          "name": "head_over_video",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "color_off": "#63c27a",
+          "color_on": "#63c27a",
+          "name": "head_mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "color_off": "#6ea8ff",
+          "color_on": "#6ea8ff",
+          "name": "depth",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#6ea8ff",
+          "color_on": "#6ea8ff",
+          "name": "normal",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#6ea8ff",
+          "color_on": "#6ea8ff",
+          "name": "face_points",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#8b8e97",
+          "color_on": "#8b8e97",
+          "name": "prompt",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "color_off": "#8b8e97",
+          "color_on": "#8b8e97",
+          "name": "negative_prompt",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "color_off": "#8b8e97",
+          "color_on": "#8b8e97",
+          "name": "render_fps",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "color_off": "#b48cff",
+          "color_on": "#b48cff",
+          "name": "head_cam_video",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#b48cff",
+          "color_on": "#b48cff",
+          "name": "character_sheet",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "color_off": "#b48cff",
+          "color_on": "#b48cff",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "color_off": "#b48cff",
+          "color_on": "#b48cff",
+          "name": "h3_prompt",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceRig3D"
+      },
+      "widgets_values": [
+        "facerig3d/Man.glb",
+        1280,
+        720,
+        null,
+        120,
+        24
+      ],
+      "color": "#1d3a40",
+      "bgcolor": "#25262b",
+      "title": "③ 3D Face Rig"
+    },
+    {
+      "id": 4,
+      "type": "SAM3Segment",
+      "pos": [
+        380,
+        290
+      ],
+      "size": [
+        360,
+        394
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "58f1947a11567a9f8b707223185570850e773856",
+        "Node name for S&R": "SAM3Segment"
+      },
+      "widgets_values": [
+        "head",
+        "Merged",
+        0.5,
+        0,
+        0,
+        0,
+        0,
+        "Auto",
+        false,
+        false,
+        "Alpha",
+        "#222222"
+      ],
+      "color": "#222e40",
+      "bgcolor": "#364254",
+      "title": "② SAM 3 (who to follow)"
+    },
+    {
+      "id": 5,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1360,
+        0
+      ],
+      "size": [
+        380,
+        334
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "AnimateDiff",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 19,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {}
+        }
+      },
+      "title": "④ Save video"
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        -1010
+      ],
+      "size": [
+        760,
+        470
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Read me",
+      "properties": {},
+      "widgets_values": [
+        "# 3D Face Rig — head swap workflow\n\nPut a 3D head on the person in your video, keeping every turn, nod and expression.\n**Work from left to right:**\n\n1. **① Load video** — pick your clip.\n2. **② Helpers** *(optional)* — DWPose and SAM 3 help the rig find the right person.\n3. **③ 3D Face Rig** — press **Run** once, then **Open editor** and go through its tabs.\n4. **④ Save video** — press **Run** again; the video is saved in `ComfyUI/output`.\n\n**Custom nodes needed** (install with ComfyUI Manager):\n- ComfyUI-Nikhil-3DFaceRig — this node\n- ComfyUI-VideoHelperSuite — load / save video\n- comfyui_controlnet_aux — DWPose *(optional)*\n- ComfyUI-RMBG — SAM 3 *(optional)*\n\nFull walkthrough with pictures: the README on the node's GitHub page."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        -470
+      ],
+      "size": [
+        300,
+        440
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note",
+      "properties": {},
+      "widgets_values": [
+        "## ① Load your video\n\n- **video** — choose or upload your clip.\n- **frame_load_cap** — `0` = the whole video. Try `120` for a quick first test.\n- **force_rate** — `0` keeps the video's own speed.\n- **skip_first_frames** — start later in the clip.\n\nThe pictures go to the rig and to both helpers.\n\n*Tip: learn on a short clip (a few seconds) with one clear face.*"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 8,
+      "type": "MarkdownNote",
+      "pos": [
+        380,
+        -470
+      ],
+      "size": [
+        360,
+        440
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note",
+      "properties": {},
+      "widgets_values": [
+        "## ② Helpers (optional)\n\n**DWPose** finds body and face points. Keep **detect_face** on: the rig compares them with its own face finder (*best of all*) and uses the best one in each frame.\n\n**SAM 3** cuts out the person to follow. Only points inside the mask are used, so other people in the shot are ignored.\nPrompt: **head** (or *woman*, *man*). A *face* mask vanishes when the head turns away; a *head* mask keeps working.\n\n**One person, clear face?** Bypass both (select → **Ctrl + B**). The rig still works."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        820,
+        -470
+      ],
+      "size": [
+        460,
+        440
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note",
+      "properties": {},
+      "widgets_values": [
+        "## ③ 3D Face Rig — the steps\n\n1. Press **Run** once. The node reads the video and finds the face in every frame (slower the first time, then remembered).\n2. Press **Open editor** on the node and use the tabs left to right:\n   - **Setup** — Model: `facerig3d/Woman.glb` or `facerig3d/Man.glb`.\n   - **Line up** — on a front-facing frame press **✦ Auto line-up**.\n   - **Track** — press **▶ Track**. **Check ▶** jumps to frames to look at; fix the head there and press **⦿ Set anchor**.\n   - **Animate** *(optional)* — **Graph editor** to smooth the motion.\n   - **Face** — **✦ Read expressions**, then **Neutral = this frame** on a relaxed face.\n   - **Render** — **Made for**: Wan VACE or MiniMax H3; **▶ Preview frame**.\n3. Close the editor and press **Run** again.\n\nAll your work is saved inside this node, with the workflow."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 10,
+      "type": "MarkdownNote",
+      "pos": [
+        1360,
+        -470
+      ],
+      "size": [
+        380,
+        440
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note",
+      "properties": {},
+      "widgets_values": [
+        "## ④ Outputs → Save\n\nConnected here: **head_over_video** — the 3D head over your video. Video Combine saves it as an mp4 in `ComfyUI/output`.\n\nOther useful outputs:\n- **head_mask** — where the head is (for inpainting)\n- **depth / normal / face_points** — guide videos for VACE or ControlNet\n- **prompt / negative_prompt** — text for your video model\n- **render_fps** — the speed to use in **frame_rate**\n\nOnly connected outputs are made, so unused ones cost nothing.\nFor MiniMax H3: **Render → ⇩ H3 workflow** in the editor."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      1,
+      3,
+      1,
+      "POSE_KEYPOINT"
+    ],
+    [
+      3,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      4,
+      1,
+      3,
+      3,
+      "MASK"
+    ],
+    [
+      6,
+      3,
+      5,
+      5,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① Load video",
+      "bounding": [
+        -15,
+        -515,
+        330,
+        1400
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② Helpers (optional)",
+      "bounding": [
+        365,
+        -515,
+        390,
+        1400
+      ],
+      "color": "#8A8",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 3D Face Rig",
+      "bounding": [
+        805,
+        -515,
+        490,
+        1400
+      ],
+      "color": "#b06634",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ Save",
+      "bounding": [
+        1345,
+        -515,
+        410,
+        1400
+      ],
+      "color": "#88A",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [
+        80,
+        1060
+      ]
+    },
+    "frontendVersion": "1.57.1",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}
