@@ -11,6 +11,5 @@ Documentation = "https://github.com/nikhil4179643/ComfyUI-Nikhil-3DFaceRig/blob/
 "Bug Tracker" = "https://github.com/nikhil4179643/ComfyUI-Nikhil-3DFaceRig/issues"
 
 [tool.comfy]
-PublisherId = ""   # your Comfy Registry publisher id (see docs/PUBLISHING.md)
+PublisherId = "nikhil4179643"
 DisplayName = "3D Face Rig"
-Icon = ""

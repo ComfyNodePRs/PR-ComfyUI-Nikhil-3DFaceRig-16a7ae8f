@@ -1,0 +1,4 @@
+# Left out of the package ComfyUI Manager installs (they stay on GitHub)
+docs/images/
+docs/demo_clip.mp4
+.github/
